@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Craft Studio — Graphic & Social Media Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #06060a;
+      --bg-card: rgba(16, 17, 26, 0.75);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-main: #f4f5f8;
+      --text-muted: #9ca3af;
+      --cyan: #00f5d4;
+      --purple: #9b5de5;
+      --pink: #f15bb5;
+      --yellow: #fee440;
+      --whatsapp: #25d366;
+      --gradient-main: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--cyan), var(--purple));
+      border-radius: 99px;
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #040407;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+    .loader-pixels {
+      display: grid;
+      grid-template-columns: repeat(3, 14px);
+      gap: 6px;
+    }
+    .loader-pixels span {
+      width: 14px;
+      height: 14px;
+      background: var(--cyan);
+      border-radius: 3px;
+      animation: pixelPulse 1.1s infinite ease-in-out;
+    }
+    .loader-pixels span:nth-child(2) { animation-delay: 0.12s; background: var(--purple); }
+    .loader-pixels span:nth-child(3) { animation-delay: 0.24s; background: var(--pink); }
+    .loader-pixels span:nth-child(4) { animation-delay: 0.24s; background: var(--purple); }
+    .loader-pixels span:nth-child(5) { animation-delay: 0.36s; background: var(--yellow); }
+    .loader-pixels span:nth-child(6) { animation-delay: 0.48s; background: var(--cyan); }
+    .loader-pixels span:nth-child(7) { animation-delay: 0.36s; background: var(--pink); }
+    .loader-pixels span:nth-child(8) { animation-delay: 0.48s; background: var(--cyan); }
+    .loader-pixels span:nth-child(9) { animation-delay: 0.6s; background: var(--purple); }
+
+    @keyframes pixelPulse {
+      0%, 100% { transform: scale(0.45); opacity: 0.35; }
+      50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 14px currentColor; }
+    }
+    .loader-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    /* Custom Cursor */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid rgba(0, 245, 212, 0.5);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+    }
+    .cursor-ring.active {
+      width: 54px;
+      height: 54px;
+      border-color: var(--pink);
+      background: rgba(241, 91, 181, 0.08);
+    }
+    @media (hover: none) {
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    /* Background Effects */
+    #bg-canvas { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(0, 245, 212, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(155, 93, 229, 0.035) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: radial-gradient(circle at 50% 40%, black 25%, transparent 80%);
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 55px 55px; }
+    }
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      z-index: -2;
+      pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--purple); top: -100px; left: -120px; }
+    .orb-2 { width: 380px; height: 380px; background: var(--cyan); bottom: -100px; right: -100px; animation-delay: -5s; }
+    .orb-3 { width: 260px; height: 260px; background: var(--pink); top: 45%; left: 55%; opacity: 0.16; animation-delay: -9s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(50px, -40px) scale(1.18); }
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled {
+      background: rgba(6, 6, 10, 0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--gradient-main);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #06060a;
+      font-weight: 800;
+      animation: logoSpinGlow 6s ease-in-out infinite;
+    }
+    @keyframes logoSpinGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(0, 245, 212, 0.45); transform: rotate(0deg); }
+      50% { box-shadow: 0 0 22px rgba(241, 91, 181, 0.65); transform: rotate(6deg); }
+    }
+
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-main);
+      transition: width 0.3s ease;
+    }
+    nav a:hover { color: var(--text-main); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 10px 20px;
+      border-radius: 99px;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      color: var(--whatsapp) !important;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem !important;
+      transition: all 0.3s ease !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--whatsapp);
+      color: #06060a !important;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    /* Section Basics */
+    section {
+      padding: 105px 6%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    .section-tag::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--cyan);
+      display: inline-block;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .gradient-text {
+      background: var(--gradient-main);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 5s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .section-sub {
+      color: var(--text-muted);
+      max-width: 620px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin-bottom: 48px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(38px) scale(0.97);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding-top: 130px;
+      padding-bottom: 70px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 99px;
+      background: rgba(155, 93, 229, 0.12);
+      border: 1px solid rgba(155, 93, 229, 0.38);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #e2d4ff;
+      margin-bottom: 24px;
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: ping 1.6s infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 1; }
+      75%, 100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      line-height: 1.04;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .typing-wrap {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: var(--cyan);
+      margin-bottom: 20px;
+      min-height: 30px;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--pink);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+    .hero-bio strong { color: var(--text-main); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 12px;
+      background: var(--gradient-main);
+      background-size: 200% 200%;
+      color: #06060a;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: gradientShift 4s ease infinite;
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0, 245, 212, 0.35);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 26px;
+    }
+    .stat-item h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.85rem;
+      color: var(--text-main);
+    }
+    .stat-item p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Stage featuring your real Brew Bloom artwork */
+    .hero-stage {
+      position: relative;
+      height: 490px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+    }
+    .stage-card {
+      width: 345px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(22, 24, 38, 0.95), rgba(10, 10, 16, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(155, 93, 229, 0.2);
+      animation: heroCardFloat 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+    @keyframes heroCardFloat {
+      0%, 100% { transform: translateY(0) rotateY(-5deg) rotateX(3deg); }
+      50% { transform: translateY(-14px) rotateY(5deg) rotateX(-3deg); }
+    }
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 0deg, transparent, var(--cyan), var(--purple), var(--pink), transparent);
+      z-index: -1;
+      border-radius: 26px;
+      opacity: 0.35;
+      animation: spinBorder 8s linear infinite;
+    }
+    @keyframes spinBorder { 100% { transform: rotate(360deg); } }
+
+    .canva-ui-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .ui-dots { display: flex; gap: 6px; }
+    .ui-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); }
+    .ui-dots span:nth-child(2) { background: var(--yellow); }
+    .ui-dots span:nth-child(3) { background: var(--cyan); }
+
+    /* Faithful Recreation of your BREW BLOOM PDF Poster */
+    .brew-bloom-poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 232, 195, 0.18), transparent 45%),
+        linear-gradient(160deg, #5d564f 0%, #46413c 45%, #34302c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 14px 12px;
+      color: #fff;
+      text-align: center;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
+    }
+    /* Optional auto-swap if user drops brew-bloom.png or brew-bloom.jpg next to index.html */
+    .brew-bloom-poster img.real-poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 5;
+    }
+    .bb-header {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .bb-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .bb-lamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      font-size: 1rem;
+      filter: drop-shadow(0 0 8px rgba(255, 225, 160, 0.75));
+    }
+    .bb-sub {
+      margin-top: 6px;
+      font-size: 0.62rem;
+      letter-spacing: 1.8px;
+      font-weight: 600;
+      color: #f4efe8;
+      text-transform: uppercase;
+    }
+    .bb-blob {
+      position: relative;
+      z-index: 2;
+      width: 96%;
+      height: 67%;
+      background: #f5e4ca;
+      border-radius: 52% 48% 58% 42% / 22% 45% 55% 78%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 12px;
+      color: #1f1920;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .bb-cup-watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .bb-blob .bb-open {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+    .bb-blob .bb-time {
+      position: relative;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.32;
+      color: #1a151b;
+    }
+    .bb-blob .bb-footer {
+      position: relative;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+    }
+
+    .stage-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-chip {
+      background: rgba(0, 245, 212, 0.14);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .floating-badge {
+      position: absolute;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(16, 17, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      z-index: 10;
+    }
+    .fb-1 { top: 12px; right: -14px; color: var(--cyan); animation: floatGentle 3.8s ease-in-out infinite; }
+    .fb-2 { bottom: 24px; left: -18px; color: var(--pink); animation: floatGentle 4.6s ease-in-out infinite reverse; }
+
+    /* Marquee */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 18px 0;
+      transform: rotate(-1deg) scale(1.02);
+      margin: 20px 0 40px;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .marquee-item span { color: var(--cyan); font-size: 1.3rem; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Portfolio Grid */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 99px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--cyan);
+      color: #06060a;
+      border-color: var(--cyan);
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .project-card.featured-work {
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 0 30px rgba(0, 245, 212, 0.12);
+    }
+    .project-card.hide { display: none; }
+    .project-card.show { animation: cardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .project-card:hover {
+      border-color: rgba(0, 245, 212, 0.65);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 25px rgba(0, 245, 212, 0.16);
+    }
+
+    .project-visual {
+      height: 255px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .project-visual { transform: scale(1.03); }
+    .pv-2 { background: linear-gradient(135deg, #0b292e, #14534d); }
+    .pv-3 { background: linear-gradient(135deg, #2b0f21, #611541); }
+    .pv-4 { background: linear-gradient(135deg, #171936, #28357a); }
+    .pv-5 { background: linear-gradient(135deg, #2b1d0c, #5e3b11); }
+    .pv-6 { background: linear-gradient(135deg, #0f172a, #1e293b); }
+
+    .pv-tag {
+      align-self: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      z-index: 6;
+    }
+    .pv-tag.real-badge {
+      background: rgba(0, 245, 212, 0.9);
+      color: #06060a;
+      font-weight: 800;
+      border-color: var(--cyan);
+    }
+
+    .pv-mockup-art { z-index: 2; }
+    .pv-mockup-art h4 { font-family: 'Syne', sans-serif; font-size: 1.5rem; line-height: 1.1; margin-bottom: 4px; }
+    .pv-mockup-art span { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; opacity: 0.85; }
+    .pv-circle {
+      position: absolute;
+      right: -25px;
+      bottom: -25px;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 3.3rem;
+      transition: transform 0.4s ease;
+    }
+    .project-card:hover .pv-circle { transform: scale(1.15) rotate(-10deg); }
+
+    .project-info { padding: 22px; }
+    .project-info h3 { font-size: 1.22rem; margin-bottom: 8px; }
+    .project-info p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 16px; }
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--cyan);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 26px;
+    }
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 28px;
+      position: relative;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .price-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--cyan);
+      box-shadow: 0 22px 50px rgba(0, 245, 212, 0.14);
+    }
+    .price-card.featured {
+      border: 1.5px solid var(--purple);
+      background: linear-gradient(165deg, rgba(155, 93, 229, 0.16), rgba(16, 17, 26, 0.9));
+    }
+    .popular-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--gradient-main);
+      color: #06060a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .price-card h3 { font-family: 'Syne', sans-serif; font-size: 1.4rem; margin-bottom: 10px; }
+    .price-amount { font-family: 'Syne', sans-serif; font-size: 2.7rem; margin: 14px 0; color: var(--cyan); }
+    .price-amount span { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
+    .price-list { list-style: none; margin: 22px 0 28px; display: flex; flex-direction: column; gap: 12px; }
+    .price-list li { color: var(--text-muted); font-size: 0.94rem; display: flex; align-items: center; gap: 10px; }
+    .price-list li::before { content: '✦'; color: var(--cyan); }
+
+    /* Workflow */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      transition: all 0.3s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--pink);
+      box-shadow: 0 12px 30px rgba(241, 91, 181, 0.14);
+    }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--pink);
+      margin-bottom: 14px;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(241, 91, 181, 0.1);
+    }
+    .step-card h4 { font-size: 1.15rem; margin-bottom: 10px; }
+    .step-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
+
+    .canva-banner {
+      margin-top: 38px;
+      padding: 28px 32px;
+      border-radius: 22px;
+      background: linear-gradient(90deg, rgba(0, 245, 212, 0.08), rgba(155, 93, 229, 0.12));
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .canva-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .canva-pill {
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: rgba(6, 6, 10, 0.7);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .canva-pill:hover { transform: scale(1.06); border-color: var(--cyan); color: var(--cyan); }
+
+    /* Contact */
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .contact-chip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .contact-chip:hover {
+      border-color: var(--cyan);
+      transform: translateX(6px);
+      background: rgba(0, 245, 212, 0.07);
+    }
+    .contact-chip.wa-chip:hover {
+      border-color: var(--whatsapp);
+      background: rgba(37, 211, 102, 0.1);
+    }
+
+    form { display: flex; flex-direction: column; gap: 16px; }
+    .input-group input, .input-group select, .input-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(6, 6, 10, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.14);
+    }
+    .form-toast {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid var(--whatsapp);
+      color: var(--whatsapp);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      animation: cardPop 0.35s ease;
+    }
+
+    /* Floating Animated WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 20px;
+      border-radius: 99px;
+      background: var(--whatsapp);
+      color: #06060a;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
+      animation: floatGentle 3.2s ease-in-out infinite;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .floating-wa:hover {
+      transform: scale(1.07);
+      box-shadow: 0 14px 36px rgba(37, 211, 102, 0.7);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(4, 4, 8, 0.85);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #10111a;
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 24px;
+      padding: 30px;
+      position: relative;
+      animation: cardPop 0.35s ease;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    #modalPreviewWrap {
+      display: none;
+      margin-bottom: 18px;
+      max-width: 280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 34px 6% 85px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 115px; }
+      .hero-bio { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-stage { height: 460px; }
+      .contact-box { grid-template-columns: 1fr; padding: 28px; }
+      nav {
+        position: fixed;
+        top: 68px;
+        right: -100%;
+        width: 240px;
+        background: rgba(10, 11, 18, 0.97);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 26px;
+        border-radius: 18px 0 0 18px;
+        border: 1px solid var(--border);
+        transition: right 0.35s ease;
+      }
+      nav.open { right: 0; }
+      .menu-btn { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader-pixels">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="loader-text">Loading Pixel Craft Studio...</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Animated Background -->
+  <div class="cyber-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/918260680146?text=Hi%20Pixel%20Craft%20Studio!%20I%20saw%20your%20portfolio%20and%20want%20to%20book%20a%20design." target="_blank" class="floating-wa">
+    <span>💬</span> WhatsApp • 8260680146
+  </a>
+
+  <!-- Navbar -->
+  <header id="navbar">
+    <a href="#home" class="logo">
+      <div class="logo-mark">PC</div>
+      <span>PIXEL CRAFT</span>
+    </a>
+    <nav id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#process">Workflow</a>
+      <a href="#contact">Contact</a>
+      <a href="https://wa.me/918260680146" target="_blank" class="nav-cta">WhatsApp • 8260680146</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn">MENU</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        AVAILABLE FOR CAFÉS &amp; SMALL BUSINESSES
+      </div>
+      <h1>
+        Designs That Make<br />
+        Your Brand <span class="gradient-text">Impossible to Ignore.</span>
+      </h1>
+      <div class="typing-wrap">
+        <span id="typedText"></span><span class="typing-cursor"></span>
+      </div>
+      <p class="hero-bio">
+        Welcome to <strong>Pixel Craft Studio</strong>. I help local cafés, bakeries, and small businesses stand out online with scroll-stopping graphics and social media visuals—crafted cleanly in <strong>Canva</strong>, starting at just <strong>₹299</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">See My Work ⚡</a>
+        <a href="https://wa.me/918260680146?text=Hi%20Pixel%20Craft%20Studio!%20I'd%20like%20to%20discuss%20a%20design." target="_blank" class="btn-secondary">WhatsApp: 8260680146</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h3><span class="counter" data-target="299">0</span>₹</h3>
+          <p>STARTING PRICE</p>
+        </div>
+        <div class="stat-item">
+          <h3><span class="counter" data-target="100">0</span>%</h3>
+          <p>CANVA EDITABLE</p>
+        </div>
+        <div class="stat-item">
+          <h3><span class="counter" data-target="24">0</span>h</h3>
+          <p>FAST DELIVERY</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Visual Featuring Your Real Brew Bloom Poster -->
+    <div class="hero-stage">
+      <div class="floating-badge fb-1">⚡ Featured Canva Work</div>
+      <div class="stage-card tilt-card">
+        <div class="canva-ui-bar">
+          <div class="ui-dots"><span></span><span></span><span></span></div>
+          <span>BREW_BLOOM_POSTER.PDF</span>
+        </div>
+
+        <div class="brew-bloom-poster">
+          <!-- If you save your exported image as brew-bloom.png in the same folder, it shows automatically! -->
+          <img src="brew-bloom.png" alt="Brew Bloom Cafe Poster" class="real-poster-img" onerror="this.style.display='none'" />
+          <div class="bb-header">
+            <div class="bb-brand-row">
+              <span>BREW</span>
+              <span class="bb-lamp">💡</span>
+              <span>BLOOM</span>
+            </div>
+            <div class="bb-sub">A LITTLE LUXURY IN EVERY CUP</div>
+          </div>
+          <div class="bb-blob">
+            <div class="bb-cup-watermark">
+              <svg viewBox="0 0 120 100" width="170" height="140">
+                <ellipse cx="55" cy="52" rx="40" ry="32" fill="#cfa980"/>
+                <ellipse cx="55" cy="48" rx="34" ry="26" fill="#b7885a"/>
+                <path d="M55 62 C40 50, 38 35, 55 43 C72 35, 70 50, 55 62 Z" fill="#f5e4ca" opacity="0.8"/>
+                <path d="M92 40 C108 40, 108 62, 92 62" fill="none" stroke="#cfa980" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="bb-open">WE’RE OPEN</div>
+            <div class="bb-time">MONDAY - SUNDAY<br/>8:00 AM - 10:00 PM</div>
+            <div class="bb-footer">VISIT US. STAY A WHILE.</div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 700;">Brew Bloom Café</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">Canva Poster Design</div>
+          </div>
+          <div class="price-chip">₹299</div>
+        </div>
+      </div>
+      <div class="floating-badge fb-2">☕ Client Ready Design</div>
+    </div>
+  </section>
+
+  <!-- Kinetic Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">CAFÉ MENUS <span>✦</span> INSTAGRAM GRIDS <span>✦</span> PROMO POSTERS <span>✦</span> REEL COVERS <span>✦</span> WHATSAPP: 8260680146 <span>✦</span> STARTING AT ₹299 <span>✦</span></div>
+      <div class="marquee-item">CAFÉ MENUS <span>✦</span> INSTAGRAM GRIDS <span>✦</span> PROMO POSTERS <span>✦</span> REEL COVERS <span>✦</span> WHATSAPP: 8260680146 <span>✦</span> STARTING AT ₹299 <span>✦</span></div>
+    </div>
+  </div>
+
+  <!-- Portfolio Section -->
+  <section id="work">
+    <div class="section-tag reveal">Selected Showcase</div>
+    <h2 class="section-title reveal">Crafted to <span class="gradient-text">Convert &amp; Attract</span></h2>
+    <p class="section-sub reveal">
+      Featuring my recent café poster for <strong>Brew Bloom</strong> alongside custom design styles available for your café or small business. Click any card to inspect!
+    </p>
+
+    <div class="filter-tabs reveal">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="cafe">Cafés &amp; Food</button>
+      <button class="filter-btn" data-filter="social">Social Media</button>
+      <button class="filter-btn" data-filter="branding">Small Biz Promo</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <!-- Project 1: YOUR REAL WORK (Brew Bloom) -->
+      <div class="project-card featured-work tilt-card reveal" data-category="cafe social"
+           data-featured="brew-bloom"
+           data-title="Brew Bloom Café — Opening Hours &amp; Brand Poster"
+           data-desc="My featured Canva design for Brew Bloom ('A Little Luxury In Every Cup'). Combines an atmospheric industrial café backdrop with a warm organic cream layout, subtle latte-art illustration, and crystal-clear opening hours ('Monday - Sunday | 8:00 AM - 10:00 PM')."
+           data-tools="Canva • Café Storefront &amp; Social Media Poster"
+           data-price="Package Tier: ₹299">
+        <div class="project-visual" style="padding: 0; background: #34302c;">
+          <span class="pv-tag real-badge" style="position: absolute; top: 14px; left: 14px;">★ FEATURED WORK</span>
+          <div class="brew-bloom-poster" style="border-radius: 0; aspect-ratio: auto; height: 100%; padding-top: 38px;">
+            <img src="brew-bloom.png" alt="Brew Bloom Poster" class="real-poster-img" onerror="this.style.display='none'" />
+            <div class="bb-header">
+              <div class="bb-brand-row" style="font-size: 1.25rem;">
+                <span>BREW</span>
+                <span class="bb-lamp" style="font-size: 0.85rem; width: 22px;">💡</span>
+                <span>BLOOM</span>
+              </div>
+              <div class="bb-sub" style="font-size: 0.52rem;">A LITTLE LUXURY IN EVERY CUP</div>
+            </div>
+            <div class="bb-blob" style="height: 66%; gap: 4px; padding: 10px;">
+              <div class="bb-cup-watermark">
+                <svg viewBox="0 0 120 100" width="120" height="100">
+                  <ellipse cx="55" cy="52" rx="40" ry="32" fill="#cfa980"/>
+                  <ellipse cx="55" cy="48" rx="34" ry="26" fill="#b7885a"/>
+                  <path d="M55 62 C40 50, 38 35, 55 43 C72 35, 70 50, 55 62 Z" fill="#f5e4ca" opacity="0.8"/>
+                </svg>
+              </div>
+              <div class="bb-open" style="font-size: 0.72rem;">WE’RE OPEN</div>
+              <div class="bb-time" style="font-size: 0.8rem;">MONDAY - SUNDAY<br/>8:00 AM - 10:00 PM</div>
+              <div class="bb-footer" style="font-size: 0.58rem;">VISIT US. STAY A WHILE.</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3>Brew Bloom Café Poster</h3>
+          <p>Warm luxury café announcement poster featuring custom latte art blending, industrial café ambience, and clear opening hours.</p>
+          <div class="project-meta"><span>Canva • Real Client Work</span><span>Inspect →</span></div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card tilt-card reveal" data-category="social"
+           data-title="Velvet Crumb Bakery — IG Launch Grid"
+           data-desc="A cohesive 6-post Instagram grid + matching story highlight covers designed to make artisanal cupcakes pop on social feeds."
+           data-tools="Canva • 1080x1350px Carousel • Highlight Icons"
+           data-price="Package Tier: ₹999">
+        <div class="project-visual pv-2">
+          <span class="pv-tag">SOCIAL MEDIA</span>
+          <div class="pv-mockup-art">
+            <h4>VELVET<br/>CRUMB</h4>
+            <span>6-POST INSTAGRAM GRID</span>
+          </div>
+          <div class="pv-circle">🥐</div>
+        </div>
+        <div class="project-info">
+          <h3>Velvet Crumb Bakery</h3>
+          <p>Cohesive Instagram grid, reel covers, and daily menu story templates for a boutique bakery.</p>
+          <div class="project-meta"><span>Canva • Social Kit</span><span>Inspect →</span></div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card tilt-card reveal" data-category="cafe social"
+           data-title="Chai &amp; Chill — Grand Opening Poster"
+           data-desc="Bold neon-style promo flyer and WhatsApp status graphic created for a neighborhood chai café's grand opening weekend."
+           data-tools="Canva • IG Story + A4 Poster"
+           data-price="Package Tier: ₹299">
+        <div class="project-visual pv-3">
+          <span class="pv-tag">PROMO POSTER</span>
+          <div class="pv-mockup-art">
+            <h4>CHAI &amp;<br/>CHILL</h4>
+            <span>BUY 1 GET 1 LAUNCH</span>
+          </div>
+          <div class="pv-circle">🧋</div>
+        </div>
+        <div class="project-info">
+          <h3>Chai &amp; Chill Launch</h3>
+          <p>Scroll-stopping grand opening offer poster optimized for Instagram Stories &amp; WhatsApp broadcasts.</p>
+          <div class="project-meta"><span>Canva • ₹299 Tier</span><span>Inspect →</span></div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card tilt-card reveal" data-category="branding social"
+           data-title="GlowBar Studio — Festive Ad Creatives"
+           data-desc="Clean, luxury-feel festive discount banners and appointment booking posts tailored for a local salon &amp; skincare studio."
+           data-tools="Canva • Ad Creatives • Editable Link"
+           data-price="Package Tier: ₹499">
+        <div class="project-visual pv-4">
+          <span class="pv-tag">SMALL BIZ AD</span>
+          <div class="pv-mockup-art">
+            <h4>GLOWBAR<br/>STUDIO</h4>
+            <span>FESTIVE OFFER CAMPAIGN</span>
+          </div>
+          <div class="pv-circle">✨</div>
+        </div>
+        <div class="project-info">
+          <h3>GlowBar Local Salon</h3>
+          <p>High-converting festive offer posts and story booking templates with editable Canva access.</p>
+          <div class="project-meta"><span>Canva • Ad Design</span><span>Inspect →</span></div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card tilt-card reveal" data-category="cafe"
+           data-title="CraveBurger Co. — Delivery Banner Pack"
+           data-desc="Appetizing combo deal graphics and Zomato/Swiggy style promo banners designed to make food cravings instant."
+           data-tools="Canva • Food Promo • Story + Feed"
+           data-price="Package Tier: ₹299">
+        <div class="project-visual pv-5">
+          <span class="pv-tag">FOOD &amp; CAFÉ</span>
+          <div class="pv-mockup-art">
+            <h4>CRAVE<br/>BURGER</h4>
+            <span>COMBO DEAL GRAPHICS</span>
+          </div>
+          <div class="pv-circle">🍔</div>
+        </div>
+        <div class="project-info">
+          <h3>CraveBurger Combos</h3>
+          <p>Bold typography and mouth-watering combo flyers designed to increase weekend delivery orders.</p>
+          <div class="project-meta"><span>Canva • Promo Graphic</span><span>Inspect →</span></div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project-card tilt-card reveal" data-category="branding"
+           data-title="ThreadVibe Thrift — Brand Starter Kit"
+           data-desc="Modern streetwear logo badge, Instagram bio highlights, and product drop templates for an emerging Instagram store."
+           data-tools="Canva • Logo Badge • Drop Templates"
+           data-price="Package Tier: ₹999">
+        <div class="project-visual pv-6">
+          <span class="pv-tag">BRANDING</span>
+          <div class="pv-mockup-art">
+            <h4>THREAD<br/>VIBE</h4>
+            <span>STREETWEAR DROP KIT</span>
+          </div>
+          <div class="pv-circle">⚡</div>
+        </div>
+        <div class="project-info">
+          <h3>ThreadVibe Store</h3>
+          <p>Techy, bold brand starter kit with reusable product drop templates for an online boutique.</p>
+          <div class="project-meta"><span>Canva • Brand Kit</span><span>Inspect →</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Pricing -->
+  <section id="pricing">
+    <div class="section-tag reveal">Transparent Pricing</div>
+    <h2 class="section-title reveal">Agency Quality. <span class="gradient-text">Small-Biz Friendly.</span></h2>
+    <p class="section-sub reveal">
+      No bloated agency retainers. Get clean, bold designs made specifically to grow your café or local brand—starting at just ₹299.
+    </p>
+
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <h3>Single Spotlight</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Perfect for daily offers, opening hours, or announcements.</p>
+        <div class="price-amount">₹299 <span>/ design</span></div>
+        <ul class="price-list">
+          <li>1 Custom Social Media Post or Poster</li>
+          <li>High-Res PNG/PDF + Print Ready</li>
+          <li>Tailored to your brand colors</li>
+          <li>1 Free Revision included</li>
+          <li>24-hour fast delivery</li>
+        </ul>
+        <a href="https://wa.me/918260680146?text=Hi!%20I%20want%20to%20book%20the%20₹299%20Single%20Spotlight%20design." target="_blank" class="btn-secondary" style="width: 100%; justify-content: center;">Order on WhatsApp</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="popular-badge">MOST POPULAR</div>
+        <h3>Café &amp; Promo Pack</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Ideal for menus, flyers, and multi-format promos.</p>
+        <div class="price-amount">₹499 <span>/ pack</span></div>
+        <ul class="price-list">
+          <li>1 Café Menu / Flyer + 2 Social Posts</li>
+          <li>QR Standee or WhatsApp Promo size</li>
+          <li>Editable Canva Template Link</li>
+          <li>2 Free Revisions included</li>
+          <li>Priority turnaround</li>
+        </ul>
+        <a href="https://wa.me/918260680146?text=Hi!%20I%20want%20to%20book%20the%20₹499%20Café%20%26%20Promo%20Pack." target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Order Promo Pack</a>
+      </div>
+
+      <div class="price-card reveal">
+        <h3>Social Grid Glow-Up</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Complete feed refresh for growing brands &amp; cafés.</p>
+        <div class="price-amount">₹999 <span>/ bundle</span></div>
+        <ul class="price-list">
+          <li>6 Cohesive Instagram Posts + 3 Stories</li>
+          <li>5 Custom Highlight Covers</li>
+          <li>Full Canva Editable Brand Kit</li>
+          <li>Reel Cover Templates included</li>
+          <li>3 Free Revisions included</li>
+        </ul>
+        <a href="https://wa.me/918260680146?text=Hi!%20I%20want%20to%20book%20the%20₹999%20Social%20Grid%20Glow-Up." target="_blank" class="btn-secondary" style="width: 100%; justify-content: center;">Level Up Feed</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="process">
+    <div class="section-tag reveal">How It Works</div>
+    <h2 class="section-title reveal">Powered by <span class="gradient-text">Canva &amp; Creative Strategy</span></h2>
+    <p class="section-sub reveal">
+      A smooth, stress-free 4-step process built so you can focus on running your business while I handle the visuals.
+    </p>
+
+    <div class="workflow-grid">
+      <div class="step-card reveal">
+        <span class="step-num">01 / BRIEF</span>
+        <h4>Share Your Vibe</h4>
+        <p>Message me on WhatsApp (8260680146) with your business name, text details, and preferred colors.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">02 / CRAFT</span>
+        <h4>Design in Canva</h4>
+        <p>I build bold, custom layouts in Canva with balanced typography and eye-catching contrast tailored to your audience.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">03 / REFINE</span>
+        <h4>Quick Feedback</h4>
+        <p>Preview the draft and request tweaks until every pixel feels right for your brand.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">04 / LAUNCH</span>
+        <h4>Ready to Post</h4>
+        <p>Receive crisp HD files ready for Instagram, WhatsApp, or print—plus editable Canva links on bundle packs!</p>
+      </div>
+    </div>
+
+    <div class="canva-banner reveal">
+      <div>
+        <h3 style="font-family: 'Syne', sans-serif; font-size: 1.35rem; margin-bottom: 6px;">Core Toolkit &amp; Deliverables</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem;">Everything crafted cleanly in Canva for speed and easy future edits.</p>
+      </div>
+      <div class="canva-pills">
+        <span class="canva-pill">Canva Pro</span>
+        <span class="canva-pill">Instagram Grids</span>
+        <span class="canva-pill">Café Menus</span>
+        <span class="canva-pill">Reel Covers</span>
+        <span class="canva-pill">Promo Flyers</span>
+        <span class="canva-pill">Brand Kits</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact-box reveal">
+      <div>
+        <div class="section-tag">Let's Collaborate</div>
+        <h2 class="section-title">Ready to Make Your <span class="gradient-text">Brand Pop?</span></h2>
+        <p style="color: var(--text-muted); line-height: 1.65;">
+          Whether you need a ₹299 poster like <strong>Brew Bloom</strong> or a full café menu &amp; Instagram makeover, reach out directly on WhatsApp or call!
+        </p>
+
+        <div class="contact-links">
+          <a href="https://wa.me/918260680146?text=Hi%20Pixel%20Craft%20Studio!%20I%20want%20to%20discuss%20a%20design." target="_blank" class="contact-chip wa-chip">
+            <span>💬</span>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--whatsapp);">WHATSAPP CHAT (FASTEST)</div>
+              <div style="font-weight: 700;">+91 8260680146 →</div>
+            </div>
+          </a>
+
+          <a href="tel:+918260680146" class="contact-chip">
+            <span>📞</span>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">CALL DIRECTLY</div>
+              <div style="font-weight: 600;">+91 8260680146</div>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/" target="_blank" class="contact-chip">
+            <span>📸</span>
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">INSTAGRAM</div>
+              <div style="font-weight: 600;">@pixelcraft.studio</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <form id="contactForm">
+        <div class="input-group">
+          <input type="text" id="clientName" placeholder="Your Name / Business Name" required />
+        </div>
+        <div class="input-group">
+          <input type="text" id="clientEmail" placeholder="Your Phone / Email" required />
+        </div>
+        <div class="input-group">
+          <select id="packageSelect" required>
+            <option value="" disabled selected>Select Package (Starting at ₹299)</option>
+            <option value="Single Spotlight (₹299)">Single Spotlight — ₹299</option>
+            <option value="Café & Promo Pack (₹499)">Café &amp; Promo Pack — ₹499</option>
+            <option value="Social Grid Glow-Up (₹999)">Social Grid Glow-Up — ₹999</option>
+            <option value="Custom Project">Custom Requirement</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <textarea rows="4" id="clientMsg" placeholder="Tell me about your café or small business & what you need designed..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="justify-content: center;">Send Directly via WhatsApp ⚡</button>
+        <div class="form-toast" id="formToast">
+          ✦ Opening WhatsApp (+91 8260680146) with your project details ready to send!
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> PIXEL CRAFT STUDIO • WHATSAPP: +91 8260680146 • BUILT WITH BOLD PIXELS ⚡
+  </footer>
+
+  <!-- Interactive Project Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="section-tag" style="margin-bottom: 8px;">Case Breakdown</div>
+
+      <!-- Large Preview inside Modal for Brew Bloom -->
+      <div id="modalPreviewWrap"></div>
+
+      <h3 id="modalTitle" style="font-family: 'Syne', sans-serif; font-size: 1.55rem; margin-bottom: 12px;"></h3>
+      <p id="modalDesc" style="color: var(--text-muted); line-height: 1.65; margin-bottom: 18px;"></p>
+      <div style="padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; margin-bottom: 22px;">
+        <div id="modalTools" style="color: var(--cyan); margin-bottom: 6px;"></div>
+        <div id="modalPrice" style="color: var(--yellow);"></div>
+      </div>
+      <a href="https://wa.me/918260680146?text=Hi!%20I%20liked%20your%20design%20on%20Pixel%20Craft%20Studio%20and%20want%20something%20similar." target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Order Similar Design on WhatsApp ⚡</a>
+    </div>
+  </div>
+
+  <script>
+    // 1. Preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 600);
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Custom Glowing Cursor
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top = mouseY + 'px';
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button, .project-card, .price-card').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('active'));
+    });
+
+    // 3. Particle Background Canvas
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.2 + 0.6;
+        this.vx = (Math.random() - 0.5) * 0.55;
+        this.vy = (Math.random() - 0.5) * 0.55;
+        this.color = ['#00f5d4', '#9b5de5', '#f15bb5'][Math.floor(Math.random() * 3)];
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = 0.55;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 55; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.update();
+        p.draw();
+        for (let j = idx + 1; j < particles.length; j++) {
+          const dx = p.x - particles[j].x;
+          const dy = p.y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120) {
+            ctx.strokeStyle = 'rgba(0, 245, 212, ' + (0.12 - dist / 1000) + ')';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 4. Navbar & Mobile Menu
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // 5. Kinetic Typing Effect
+    const roles = [
+      "Graphic Designer & Social Media Designer",
+      "Helping Cafés & Small Businesses Stand Out",
+      "Scroll-Stopping Canva Designs • From ₹299"
+    ];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typedEl = document.getElementById('typedText');
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      typedEl.textContent = current.substring(0, charIdx);
+      if (!deleting && charIdx < current.length) {
+        charIdx++;
+        setTimeout(typeLoop, 55);
+      } else if (deleting && charIdx > 0) {
+        charIdx--;
+        setTimeout(typeLoop, 30);
+      } else {
+        deleting = !deleting;
+        if (!deleting) roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(typeLoop, deleting ? 1500 : 350);
+      }
+    }
+    typeLoop();
+
+    // 6. Scroll Reveal & Counters
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), (idx % 3) * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.counter').forEach(counter => {
+      const target = +counter.dataset.target;
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 45));
+      const updateCounter = () => {
+        current += step;
+        if (current >= target) counter.textContent = target;
+        else {
+          counter.textContent = current;
+          requestAnimationFrame(updateCounter);
+        }
+      };
+      setTimeout(updateCounter, 750);
+    });
+
+    // 7. 3D Tilt Hover Effect
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height / 2) / rect.height) * -10;
+        const rotateY = ((x - rect.width / 2) / rect.width) * 10;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+
+    // 8. Portfolio Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const cats = card.dataset.category;
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hide');
+            card.classList.add('show');
+          } else {
+            card.classList.add('hide');
+            card.classList.remove('show');
+          }
+        });
+      });
+    });
+
+    // 9. Project Modal
+    const modal = document.getElementById('projectModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalPreviewWrap = document.getElementById('modalPreviewWrap');
+
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => {
+        document.getElementById('modalTitle').innerHTML = card.dataset.title;
+        document.getElementById('modalDesc').textContent = card.dataset.desc;
+        document.getElementById('modalTools').textContent = 'Tools: ' + card.dataset.tools;
+        document.getElementById('modalPrice').textContent = card.dataset.price;
+
+        if (card.dataset.featured === 'brew-bloom') {
+          modalPreviewWrap.innerHTML = document.querySelector('.hero-stage .brew-bloom-poster').outerHTML;
+          modalPreviewWrap.style.display = 'block';
+        } else {
+          modalPreviewWrap.innerHTML = '';
+          modalPreviewWrap.style.display = 'none';
+        }
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // 10. Contact Form -> Opens Pre-filled WhatsApp Message to 8260680146
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientEmail').value.trim();
+      const pkg = document.getElementById('packageSelect').value;
+      const msg = document.getElementById('clientMsg').value.trim();
+
+      const waText = `Hi Pixel Craft Studio!%0A*Name/Business:* ${encodeURIComponent(name)}%0A*Contact:* ${encodeURIComponent(contact)}%0A*Package:* ${encodeURIComponent(pkg)}%0A*Project Details:* ${encodeURIComponent(msg)}`;
+      document.getElementById('formToast').style.display = 'block';
+      window.open(`https://wa.me/918260680146?text=${waText}`, '_blank');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
